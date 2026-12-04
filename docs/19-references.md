@@ -1,0 +1,136 @@
+# 19 — References
+
+The references cited throughout this documentation. The numbering matches
+the bracketed citations used in
+[05-literature-survey.md](05-literature-survey.md) and elsewhere. Every
+entry is a real, locatable publication, standard or specification; no
+source is listed that does not exist, and no result is attributed to a
+source that does not contain it.
+
+## Textbooks and monographs
+
+[1] Montgomery, D. C., Peck, E. A., & Vining, G. G. (2021). *Introduction
+to Linear Regression Analysis* (6th ed.). Wiley.
+
+[2] James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An
+Introduction to Statistical Learning: with Applications in R* (2nd ed.).
+Springer.
+
+[4] Breiman, L., Friedman, J. H., Olshen, R. A., & Stone, C. J. (1984).
+*Classification and Regression Trees*. Wadsworth.
+
+[11] Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley.
+
+[12] Rousseeuw, P. J., & Leroy, A. M. (1987). *Robust Regression and
+Outlier Detection*. Wiley.
+
+[13] Little, R. J. A., & Rubin, D. B. (2019). *Statistical Analysis with
+Missing Data* (3rd ed.). Wiley.
+
+## Journal and conference papers
+
+[3] Hoerl, A. E., & Kennard, R. W. (1970). Ridge Regression: Biased
+Estimation for Nonorthogonal Problems. *Technometrics*, 12(1), 55–67.
+
+[5] Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32.
+
+[6] Kohavi, R. (1995). A Study of Cross-Validation and Bootstrap for
+Accuracy Estimation and Model Selection. *Proceedings of the 14th
+International Joint Conference on Artificial Intelligence (IJCAI-95)*,
+1137–1143.
+
+[7] Varma, S., & Simon, R. (2006). Bias in error estimation when using
+cross-validation for model selection. *BMC Bioinformatics*, 7:91.
+
+[8] Shmueli, G. (2010). To Explain or to Predict? *Statistical Science*,
+25(3), 289–310.
+
+[9] Rosen, S. (1974). Hedonic Prices and Implicit Markets: Product
+Differentiation in Pure Competition. *Journal of Political Economy*,
+82(1), 34–55.
+
+[10] Pagourtzi, E., Assimakopoulos, V., Hatzichristos, T., & French, N.
+(2003). Real estate appraisal: a review of valuation methods. *Journal of
+Property Investment & Finance*, 21(4), 383–401.
+
+[14] Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B.,
+Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V.,
+Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &
+Duchesnay, É. (2011). Scikit-learn: Machine Learning in Python. *Journal of
+Machine Learning Research*, 12, 2825–2830.
+
+[15] McKinney, W. (2010). Data Structures for Statistical Computing in
+Python. *Proceedings of the 9th Python in Science Conference (SciPy 2010)*,
+56–61.
+
+[16] Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R.,
+Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith,
+N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M.,
+Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., Gérard-Marchant, P.,
+Sheppard, K., Reddy, T., Weckesser, W., Abbasi, H., Gohlke, C., & Oliphant,
+T. E. (2020). Array programming with NumPy. *Nature*, 585, 357–362.
+
+[18] Biryukov, A., Dinu, D., & Khovratovich, D. (2016). Argon2: New
+Generation of Memory-Hard Functions for Password Hashing and Other
+Applications. *2016 IEEE European Symposium on Security and Privacy
+(EuroS&P)*, 292–302.
+
+## Specifications and technical standards
+
+[17] Ramírez, S. *FastAPI documentation*. https://fastapi.tiangolo.com/
+(accessed 2026).
+
+[19] Jones, M., Bradley, J., & Sakimura, N. (2015). *JSON Web Token (JWT)*.
+RFC 7519, Internet Engineering Task Force.
+
+[20] OWASP Foundation. *Password Storage Cheat Sheet*. OWASP Cheat Sheet
+Series.
+https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+(accessed 2026).
+
+## Software and data
+
+The project also depends on the following software, whose licence terms
+apply to their use (the versions are pinned in
+[`backend/requirements.txt`](../backend/requirements.txt) and
+[`frontend/package.json`](../frontend/package.json)):
+
+| Software | Role | Reference |
+| --- | --- | --- |
+| scikit-learn | Preprocessing pipeline and regression | [14] |
+| pandas | Dataframe manipulation | [15] |
+| NumPy | Numerical arrays | [16] |
+| FastAPI / Starlette | Backend web framework | [17] |
+| SQLAlchemy | ORM and database toolkit | — |
+| Alembic | Schema migrations | — |
+| Pydantic | Request/response validation | — |
+| ReportLab | PDF report generation | — |
+| argon2-cffi | Argon2id password hashing | [18] |
+| python-jose / PyJWT | JWT encoding and decoding | [19] |
+| React, Vite, TypeScript | Frontend SPA | — |
+| Tailwind CSS | Styling | — |
+| Recharts | Charts | — |
+| Vitest, Testing Library | Frontend tests | — |
+| pytest, HTTPX | Backend tests | — |
+
+## Data sources
+
+No external property dataset is redistributed with this project.
+
+| Item | Provenance | Reference note |
+| --- | --- | --- |
+| `data/raw/synthetic_properties.csv` | Generated by `backend/app/ml/synthetic_data.py`, `seed=42` | **SYNTHETIC** — does not represent real Indian property transactions |
+| `data/processed/clean_properties.csv` | Output of the cleaning pipeline applied to the file above | **SYNTHETIC** |
+
+The reason a synthetic dataset is shipped, and the procedure for replacing
+it with real licensed data, are documented in
+[13-data-preprocessing.md](13-data-preprocessing.md) §13.1 and §13.8.
+
+## Citation note
+
+Where this documentation quotes a number (an R², an RMSE, a row count, a
+coefficient), that number was read from the project's own trained artefacts
+in [`models/`](../models/) or [`data/processed/`](../data/processed/), not
+from any of the references above. The references inform *method*; the
+figures describe *this project's measured results*, and are attributed in
+[15-model-evaluation.md](15-model-evaluation.md) §15.7.
