@@ -53,7 +53,7 @@ Every setting is environment-driven (`backend/app/core/config.py`). Create
 | `CORS_ORIGINS` | Comma-separated allowed origins | `https://your-app.vercel.app` |
 | `ENVIRONMENT` | `development` \| `production` \| `test` | `production` |
 | `DEBUG` | Debug mode | `false` in production |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Bootstrap admin (created at first start) | change the default |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Bootstrap admin (created at first start) | change the default — it is **rejected** when `ENVIRONMENT=production` |
 | `MAX_UPLOAD_MB` | Upload size limit | `25` |
 | `MODELS_DIR` / `DATA_DIR` | Override artefact/data locations | `/app/models`, `/app/data` |
 
@@ -67,6 +67,11 @@ Frontend (Vite) — optional:
 > [`.gitignore`](../.gitignore). Never commit real secrets; the defaults in
 > `config.py` are development placeholders and **must** be overridden in
 > production.
+>
+> **Enforced, not just requested.** When `ENVIRONMENT=production`, the backend
+> refuses to start while `JWT_SECRET_KEY` or `ADMIN_PASSWORD` is still the
+> development default (validator in `backend/app/core/config.py`). The login
+> page's seeded-admin quick-fill is also omitted from production builds.
 
 ## 4. Local run
 

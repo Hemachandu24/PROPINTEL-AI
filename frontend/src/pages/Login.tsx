@@ -21,6 +21,10 @@ type LoginValues = z.infer<typeof loginSchema>;
 // The backend seeds exactly one administrator account on first startup
 // (settings.admin_email / settings.admin_password). No other account is
 // pre-created — standard users must register.
+//
+// This quick-fill is a DEVELOPMENT convenience only. It is rendered only in
+// development builds, so the default credentials never appear on a deployed
+// (production) website.
 const SEEDED_ACCOUNTS = [
   { label: "Administrator", email: "admin@propintel.ai", password: "Admin@12345" },
 ];
@@ -107,30 +111,32 @@ export default function Login() {
         </Button>
       </form>
 
-      <div className="mt-6 rounded-lg border border-dashed border-border bg-muted/40 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Seeded administrator account
-        </p>
-        <div className="mt-2 space-y-1.5">
-          {SEEDED_ACCOUNTS.map((account) => (
-            <button
-              key={account.email}
-              type="button"
-              onClick={() => {
-                setValue("email", account.email, { shouldValidate: true });
-                setValue("password", account.password, { shouldValidate: true });
-              }}
-              className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs hover:bg-background"
-            >
-              <span className="font-medium text-foreground">{account.label}</span>
-              <span className="font-mono text-muted-foreground">{account.email}</span>
-            </button>
-          ))}
+      {import.meta.env.DEV && (
+        <div className="mt-6 rounded-lg border border-dashed border-border bg-muted/40 p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Seeded administrator account
+          </p>
+          <div className="mt-2 space-y-1.5">
+            {SEEDED_ACCOUNTS.map((account) => (
+              <button
+                key={account.email}
+                type="button"
+                onClick={() => {
+                  setValue("email", account.email, { shouldValidate: true });
+                  setValue("password", account.password, { shouldValidate: true });
+                }}
+                className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs hover:bg-background"
+              >
+                <span className="font-medium text-foreground">{account.label}</span>
+                <span className="font-mono text-muted-foreground">{account.email}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-[11px] text-muted-foreground">
+            Seeded by the backend on first startup. Change this password before any public deployment.
+          </p>
         </div>
-        <p className="mt-2 text-[11px] text-muted-foreground">
-          Seeded by the backend on first startup. Change this password before any public deployment.
-        </p>
-      </div>
+      )}
     </AuthLayout>
   );
 }

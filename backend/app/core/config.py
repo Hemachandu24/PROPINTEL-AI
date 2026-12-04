@@ -9,11 +9,19 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # backend/app/core/config.py  ->  parents[2] == backend/
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 REPO_ROOT = BACKEND_DIR.parent
+
+# Insecure development defaults. They exist so the project runs with zero
+# configuration locally. A production start REFUSES these values (see the
+# validator below), which is what removes the shipped administrator
+# credentials from any public deployment.
+DEFAULT_JWT_SECRET = "dev-only-insecure-secret-change-me"
+DEFAULT_ADMIN_PASSWORD = "Admin@12345"
 
 
 class Settings(BaseSettings):
@@ -43,7 +51,7 @@ class Settings(BaseSettings):
     database_url: str = ""
 
     # --- Authentication ---------------------------------------------------
-    jwt_secret_key: str = "dev-only-insecure-secret-change-me"
+    jwt_secret_key: str = DEFAULT_JWT_SECRET
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60 * 24  # 1 day
 
@@ -52,7 +60,7 @@ class Settings(BaseSettings):
 
     # --- Bootstrap admin --------------------------------------------------
     admin_email: str = "admin@propintel.ai"
-    admin_password: str = "Admin@12345"
+    admin_password: str = DEFAULT_ADMIN_PASSWORD
     admin_full_name: str = "PROPINTEL Administrator"
 
     # --- Uploads / limits -------------------------------------------------
@@ -61,6 +69,30 @@ class Settings(BaseSettings):
     # --- Paths ------------------------------------------------------------
     models_dir: str = ""   # default: <repo>/models
     data_dir: str = ""     # default: <repo>/data
+
+    # ------------------------------------------------------------------ #
+    @model_validator(mode="after")
+    def _reject_insecure_production_defaults(self) -> "Settings":
+        """Refuse to boot in production with the shipped development secrets.
+
+        This removes the *default* administrator credentials from any public
+        deployment: you must supply ``ADMIN_PASSWORD`` (and ``JWT_SECRET_KEY``)
+        as environment variables before ``ENVIRONMENT=production`` will start.
+        """
+        if self.is_production:
+            problems: list[str] = []
+            if self.jwt_secret_key == DEFAULT_JWT_SECRET:
+                problems.append("JWT_SECRET_KEY is still the development default")
+            if self.admin_password == DEFAULT_ADMIN_PASSWORD:
+                problems.append("ADMIN_PASSWORD is still the development default")
+            if problems:
+                raise ValueError(
+                    "Refusing to start with ENVIRONMENT=production: "
+                    + "; ".join(problems)
+                    + ". Set these environment variables to strong, unique "
+                    "values before deploying."
+                )
+        return self
 
     # ------------------------------------------------------------------ #
     @property

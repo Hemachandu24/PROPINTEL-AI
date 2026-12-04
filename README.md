@@ -31,6 +31,7 @@ registry and retraining — through a web UI.
 - [Measured results](#measured-results)
 - [Testing](#testing)
 - [Documentation](#documentation)
+- [Security and credentials](#security-and-credentials)
 - [Deployment](#deployment)
 - [Honest limitations](#honest-limitations)
 - [Licence](#licence)
@@ -274,6 +275,27 @@ The full academic documentation set lives in [`docs/`](docs/):
 | 19 | [References](docs/19-references.md) |
 | 20 | [Code Walkthrough](docs/20-code-walkthrough.md) |
 | — | [Deployment Guide](docs/deployment.md) |
+
+## Security and credentials
+
+This project ships **no real secrets** — only clearly-labelled development
+placeholders. Before a *public* deployment you must replace them:
+
+| Setting | Development default | What to do before going public |
+| --- | --- | --- |
+| `JWT_SECRET_KEY` | `dev-only-insecure-secret-change-me` | set a long random value: `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `ADMIN_PASSWORD` | `Admin@12345` | set your own strong password |
+| `DATABASE_URL` | empty (local SQLite) | point at your PostgreSQL database |
+
+Safety rails already in place:
+
+- With `ENVIRONMENT=production`, the backend **refuses to start** while
+  `JWT_SECRET_KEY` or `ADMIN_PASSWORD` is still the development default
+  (validator in `backend/app/core/config.py`).
+- The login page's "seeded administrator" quick-fill renders in
+  **development builds only** — it never appears on a deployed website.
+- `.env` files, databases, logs and `node_modules` are all git-ignored, and
+  none are committed.
 
 ## Deployment
 
