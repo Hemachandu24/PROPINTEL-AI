@@ -99,7 +99,9 @@ python -m venv .venv
 .venv\Scripts\activate            # Windows;  source .venv/bin/activate on macOS/Linux
 pip install -r requirements.txt
 
-# First time only: generate the SYNTHETIC dataset and train the model
+# Optional: regenerate the SYNTHETIC dataset and retrain the model.
+# The trained artefacts are committed, so a fresh clone already serves
+# predictions; run this only to reproduce the training from scratch.
 python ml/train.py
 
 # Run the API
@@ -278,9 +280,9 @@ and Supabase/Neon (PostgreSQL) are in
   match a tree ensemble's R² — reported rather than hidden.
 - No prediction intervals are provided; each output is a point estimate
   accompanied by a disclaimer.
-- On hosts with an ephemeral filesystem, a retrain does not survive a
-  restart unless the model artefact is persisted externally (see the
-  deployment guide).
+- The fitted model artefacts are committed, so deployments start cold
+  instantly; but a retrain triggered at run time does not survive a restart
+  on hosts with an ephemeral filesystem (see the deployment guide).
 - No deployment has been verified.
 
 ## Licence

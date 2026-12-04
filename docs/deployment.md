@@ -137,9 +137,10 @@ Before pushing, confirm the ignore rules are doing their job:
 git status --ignored
 ```
 
-`propintel.db`, `node_modules/`, `.env`, `models/*.joblib` and the dataset
-CSVs should **not** be staged by default. See §6 for the deliberate choice
-about the model artefact.
+`propintel.db`, `node_modules/`, `.env` and the dataset CSVs should **not**
+be staged by default. The fitted model artefacts under `models/*.joblib`
+**are** tracked (see §6); the `registry.json` and `training_result_*.json`
+metadata already were.
 
 ### 5.2 Provision managed PostgreSQL (Supabase or Neon)
 
@@ -200,22 +201,30 @@ cross-origin calls.
 
 Some free web-service hosts use an **ephemeral filesystem**: files written
 at run time are lost on the next redeploy or restart. The model lives in
-`models/`, which is subject to that. `.gitignore` ignores `models/*.joblib`
-(the large binaries) while **keeping** `registry.json` and the
-`training_result_*.json` metadata.
+`models/`, which is subject to that.
 
-Choose one of these approaches:
+**Current state of this repository:** the fitted artefacts
+(`models/*.joblib`, ~6 KB each) are **committed to Git**, together with
+`registry.json` and the `training_result_*.json` metadata. This means a
+fresh clone — and a freshly deployed instance — can serve predictions
+immediately, with **no** training step, and survives restarts. This is
+option B below, chosen because the linear artefacts are tiny and it gives
+the most reliable cold start.
+
+Choose one of these approaches if you prefer otherwise:
 
 | Option | How | Trade-off |
 | --- | --- | --- |
+| **B — Commit the artefact (current default)** | Already done; the files are tracked | Small binary in git; instant cold start; survives restarts |
 | A — Train at build/start | Add `python ml/train.py` to the build command, or train on first boot if no artefact exists | Adds build time; deterministic (seed 42), so results are stable |
-| B — Commit the artefact | Force-add it: `git add -f models/*.joblib` | Binary in git; instant cold start |
 | C — External storage | Put `models/` on S3-compatible storage and set `MODELS_DIR` | Most robust; needs a bucket |
 
 The code does not care which is chosen — `load_pipeline()` reads
 `MODELS_DIR` and the registry. What must **not** be assumed is that a
-retrain triggered through the admin UI in a hosted environment will survive
-a restart.
+*retrain triggered at run time* (through the admin ML Laboratory) will
+survive a restart on such a host: the newly written `propintel_lr_v{N}.joblib`
+lives on the ephemeral disk. For durable retraining, use option C, or commit
+the new artefact and redeploy.
 
 ## 7. Post-deployment verification checklist
 
