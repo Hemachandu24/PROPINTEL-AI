@@ -424,6 +424,112 @@
         "min_acceptable_r2": 0.5,
         "max_relative_degradation": 0.1
       }
+    },
+    {
+      "version": 9,
+      "artifact": "propintel_lr_v9.joblib",
+      "created_at": "2026-12-04T14:32:40.030883+00:00",
+      "promoted": false,
+      "algorithm": "Multiple Linear Regression",
+      "estimator": "LinearRegression",
+      "metrics": {
+        "mae": 3172886.039922496,
+        "mse": 21182875153150.168,
+        "rmse": 4602485.758060547,
+        "r2": 0.8608740222172755,
+        "n_train": 4340,
+        "n_test": 1085,
+        "train_ratio": 0.8,
+        "test_ratio": 0.2
+      },
+      "cross_validation_summary": {
+        "r2_mean": 0.8752040325213251,
+        "r2_std": 0.004608555561842717,
+        "rmse_mean": 4461915.71326667
+      },
+      "numeric_features": [
+        "area_sqft",
+        "bedrooms",
+        "bathrooms",
+        "balconies",
+        "age_years",
+        "parking"
+      ],
+      "categorical_features": [
+        "city",
+        "locality",
+        "property_type",
+        "furnishing_status"
+      ],
+      "n_samples": 5425,
+      "n_train": 4340,
+      "n_test": 1085,
+      "trained_at": "2026-12-04T14:32:40.017755+00:00",
+      "training_duration_seconds": 6.64,
+      "triggered_by": "admin@propintel.ai",
+      "dataset_filename": "clean_properties.csv",
+      "dataset_version": 1,
+      "dataset_source_tag": "SYNTHETIC",
+      "dataset_source_label": "SYNTHETIC (generated, not real market data)",
+      "validation": {
+        "passed": true,
+        "reasons": [],
+        "min_acceptable_r2": 0.5,
+        "max_relative_degradation": 0.1
+      }
+    },
+    {
+      "version": 10,
+      "artifact": "propintel_lr_v10.joblib",
+      "created_at": "2026-12-04T14:33:51.074576+00:00",
+      "promoted": false,
+      "algorithm": "Multiple Linear Regression",
+      "estimator": "LinearRegression",
+      "metrics": {
+        "mae": 3172886.039922496,
+        "mse": 21182875153150.168,
+        "rmse": 4602485.758060547,
+        "r2": 0.8608740222172755,
+        "n_train": 4340,
+        "n_test": 1085,
+        "train_ratio": 0.8,
+        "test_ratio": 0.2
+      },
+      "cross_validation_summary": {
+        "r2_mean": 0.8752040325213251,
+        "r2_std": 0.004608555561842717,
+        "rmse_mean": 4461915.71326667
+      },
+      "numeric_features": [
+        "area_sqft",
+        "bedrooms",
+        "bathrooms",
+        "balconies",
+        "age_years",
+        "parking"
+      ],
+      "categorical_features": [
+        "city",
+        "locality",
+        "property_type",
+        "furnishing_status"
+      ],
+      "n_samples": 5425,
+      "n_train": 4340,
+      "n_test": 1085,
+      "trained_at": "2026-12-04T14:33:51.062657+00:00",
+      "training_duration_seconds": 6.84,
+      "triggered_by": "admin@propintel.ai",
+      "dataset_filename": "clean_properties.csv",
+      "dataset_version": 1,
+      "dataset_source_tag": "SYNTHETIC",
+      "dataset_source_label": "SYNTHETIC (generated, not real market data)",
+      "validation": {
+        "passed": true,
+        "reasons": [],
+        "min_acceptable_r2": 0.5,
+        "max_relative_degradation": 0.1
+      }
     }
   ],
   "promoted_at": "2026-12-04T13:53:13.054694+00:00"
