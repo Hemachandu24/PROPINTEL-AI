@@ -1,0 +1,50 @@
+{
+  "rows_input": 6180,
+  "rows_output": 5425,
+  "duplicates_removed": 180,
+  "rows_dropped_missing_required": 0,
+  "rows_dropped_invalid_area": 0,
+  "rows_dropped_invalid_price": 0,
+  "outliers_removed": 575,
+  "missing_values_filled": {
+    "bedrooms": 53,
+    "bathrooms": 138,
+    "balconies": 644,
+    "age_years": 375,
+    "furnishing_status": 189
+  },
+  "column_mapping": {
+    "city": "city",
+    "locality": "locality",
+    "property_type": "property_type",
+    "area_sqft": "area_sqft",
+    "bedrooms": "bedrooms",
+    "bathrooms": "bathrooms",
+    "balconies": "balconies",
+    "age_years": "age_years",
+    "furnishing_status": "furnishing_status",
+    "parking": "parking",
+    "price_inr": "price_inr"
+  },
+  "numeric_features_used": [
+    "area_sqft",
+    "bedrooms",
+    "bathrooms",
+    "balconies",
+    "age_years",
+    "parking"
+  ],
+  "categorical_features_used": [
+    "city",
+    "locality",
+    "property_type",
+    "furnishing_status"
+  ],
+  "detected_source_tags": [
+    "SYNTHETIC"
+  ],
+  "notes": [
+    "Outliers removed using 1.5xIQR fences on area_sqft and price_inr.",
+    "Categorical blanks imputed with the most frequent value; numerical blanks imputed with the median inside the scikit-learn Pipeline."
+  ]
+}
