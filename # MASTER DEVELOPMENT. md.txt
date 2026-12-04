@@ -1,0 +1,872 @@
+# MASTER DEVELOPMENT PROMPT — PROPINTEL AI
+
+## India Real Estate Price Prediction & Intelligent Property Analytics Platform
+
+Act as a senior software architect, full-stack developer, machine learning engineer, database engineer and UI/UX designer.
+
+Build a complete, production-quality, final-year B.Tech Computer Science project called **PROPINTEL AI**.
+
+This is a major academic project, not a basic demonstration website. Implement the actual application, backend, machine learning model, database, user authentication, dashboards, APIs, testing and deployment configuration.
+
+Do not stop after creating a plan or UI mockup. Create the working project in the current Antigravity workspace.
+
+---
+
+# PHASE 1 — PROJECT OBJECTIVES
+
+Build an intelligent real estate valuation platform for the Indian property market.
+
+The system must:
+
+1. Predict residential property prices in India.
+2. Use Multiple Linear Regression as its primary machine learning algorithm.
+3. Analyse property characteristics and their relationship with price.
+4. Compare properties across Indian cities and localities.
+5. Display real model evaluation results.
+6. Maintain prediction history for registered users.
+7. Generate downloadable property valuation reports.
+8. Provide an administration dashboard.
+9. Support dataset management and model retraining.
+10. Be deployable as a public website.
+
+### Primary ML algorithm
+
+Multiple Linear Regression.
+
+Additional algorithms may be used for academic comparison, but Linear Regression must remain the primary prediction model.
+
+---
+
+# PHASE 2 — TECHNOLOGY STACK
+
+## Frontend
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Recharts
+- Lucide React
+- React Router
+- React Hook Form
+- Zod validation
+
+## Backend
+- Python 3.11+
+- FastAPI
+- Pydantic
+- SQLAlchemy
+- Uvicorn
+
+## Machine Learning
+- Scikit-learn
+- Pandas
+- NumPy
+- Joblib
+- Matplotlib
+- Seaborn
+
+## Database
+- PostgreSQL
+- Supabase PostgreSQL or Neon PostgreSQL
+
+## Authentication
+- Secure password hashing using Argon2 or bcrypt
+- JWT access tokens
+- Role-based access control
+- Admin and standard user roles
+
+## Deployment
+- Frontend: Vercel
+- Backend: Render
+- Database: Supabase or Neon
+- Source control: GitHub
+
+Use compatible, stable package versions and pin dependencies.
+
+---
+
+# PHASE 3 — PROFESSIONAL UI/UX DESIGN
+
+Design a premium real estate technology platform.
+
+Product name: PROPINTEL AI.
+
+Visual identity:
+- Primary: Emerald green (#059669)
+- Secondary: Deep green (#064E3B)
+- Background: White (#FFFFFF)
+- Surface: Light grey (#F8FAFC)
+- Text: Dark navy (#0F172A)
+- Accent: Soft emerald
+
+Design requirements:
+- Premium SaaS dashboard.
+- Professional sidebar navigation.
+- Responsive desktop, tablet and mobile layouts.
+- Modern typography.
+- Smooth animations.
+- Attractive charts.
+- Professional property cards.
+- Consistent spacing and visual hierarchy.
+- Loading skeletons.
+- Empty states.
+- Error messages.
+- Toast notifications.
+- Dark/light theme support.
+
+Avoid a generic template appearance.
+
+Create a cohesive, polished application with consistent components.
+
+---
+
+# PHASE 4 — WEBSITE PAGES
+
+## 1. Landing Page
+
+Create a professional homepage with:
+
+- PROPINTEL AI logo.
+- Navigation bar.
+- Hero section.
+- Heading: "Discover the True Value of Every Property."
+- Description of the prediction technology.
+- Predict Property Price button.
+- Explore Market button.
+- Features section.
+- How It Works section.
+- ML technology section.
+- Statistics based on actual dataset and model information.
+- Footer.
+
+Do not display invented market statistics.
+
+## 2. User Authentication
+
+Implement:
+
+- User registration.
+- Login.
+- Logout.
+- Forgot password workflow.
+- Profile management.
+- JWT authentication.
+- Secure password storage.
+- Protected routes.
+- Role-based authorization.
+
+Never expose passwords or JWT secrets in frontend source code.
+
+## 3. Main Dashboard
+
+Display:
+
+- Total dataset records.
+- Total predictions.
+- Average property price in the available dataset.
+- Model algorithm.
+- Model training date.
+- Actual model R² score.
+- Recent predictions.
+- Price distribution chart.
+- City-wise property price analysis.
+- Quick prediction action.
+
+All statistics must come from the backend/database.
+
+## 4. Property Price Prediction
+
+Create an advanced prediction form.
+
+Available inputs:
+
+- City.
+- Locality, if available.
+- Property type.
+- Property area in square feet.
+- Bedrooms.
+- Bathrooms.
+- Balcony count, if available.
+- Property age, if available.
+- Furnishing status, if available.
+- Parking availability, if available.
+
+Only request features supported by the trained model.
+
+On clicking Predict:
+
+1. Validate inputs.
+2. Send a request to the backend.
+3. Load the actual saved ML model.
+4. Generate the prediction.
+5. Save the prediction to the database for authenticated users.
+6. Display the result.
+
+Prediction result must display:
+
+- Estimated property price in INR.
+- Estimated price per square foot.
+- Submitted property details.
+- Model name.
+- Prediction date.
+- Model evaluation information.
+- Clear valuation disclaimer.
+
+Use Indian number formatting, for example ₹85,00,000.
+
+Do not create random or hardcoded prediction results.
+
+## 5. Property Comparison
+
+Allow users to compare up to three properties.
+
+Compare:
+
+- Location.
+- Property area.
+- Bedrooms.
+- Bathrooms.
+- Estimated price.
+- Price per square foot.
+- Property features.
+
+Display a visual comparison chart.
+
+Use the actual prediction API for each property.
+
+## 6. Indian Real Estate Explorer
+
+Create a market analysis section.
+
+Show only cities and localities present in the dataset.
+
+Features:
+
+- City filter.
+- Locality filter.
+- Property type filter.
+- Price range filter.
+- Average price by city.
+- Average price per square foot.
+- Property distribution.
+- City-wise comparison.
+- Searchable property dataset.
+
+Do not invent locality-level market data.
+
+If geographic coordinates are unavailable, use city-level charts and tables rather than fabricated map pins.
+
+## 7. Dataset Explorer
+
+Create a dataset management interface.
+
+Features:
+
+- Dataset information.
+- Total records.
+- Dataset columns.
+- Data types.
+- Missing value statistics.
+- Duplicate record statistics.
+- Search and pagination.
+- CSV preview.
+- CSV upload.
+- Column mapping.
+- Data validation.
+- Data cleaning summary.
+
+The application must validate uploaded datasets before training.
+
+## 8. Machine Learning Laboratory
+
+This is a particularly important academic module.
+
+Display:
+
+- Dataset information.
+- Feature selection.
+- Target selection.
+- Training data size.
+- Testing data size.
+- Model training status.
+- Regression coefficients.
+- Model intercept.
+- MAE.
+- MSE.
+- RMSE.
+- R² score.
+- Cross-validation results.
+
+Charts:
+
+- Actual vs Predicted values.
+- Regression line.
+- Residual plot.
+- Feature coefficient chart.
+- Price distribution.
+
+Provide a model retraining option restricted to authorized administrators.
+
+Store model version, training timestamp, dataset version and evaluation metrics.
+
+Do not replace the production model until a newly trained model passes validation.
+
+## 9. Prediction History
+
+Users should be able to:
+
+- View previous predictions.
+- Search history.
+- Filter by city.
+- View prediction details.
+- Delete their own history.
+- Download an individual valuation report.
+
+## 10. Admin Dashboard
+
+Create a separate protected admin area.
+
+Features:
+
+- User management.
+- Dataset management.
+- Dataset upload.
+- Model training.
+- Model performance.
+- Prediction statistics.
+- Model version management.
+- Application health.
+
+Never allow standard users to access administrative operations.
+
+## 11. PDF Valuation Report
+
+Generate a downloadable PDF containing:
+
+- PROPINTEL AI branding.
+- Property details.
+- Predicted property price.
+- Price per square foot.
+- Model used.
+- Prediction date.
+- Important evaluation information.
+- Valuation disclaimer.
+
+Make the report professionally formatted.
+
+---
+
+# PHASE 5 — INDIAN REAL ESTATE DATASET
+
+Find and use a legitimate Indian residential real estate dataset.
+
+Preferred sources:
+- Kaggle datasets with appropriate usage permissions.
+- Publicly available research datasets.
+- Government open-data sources where suitable.
+- Other legitimately licensed datasets.
+
+Search for Indian property data covering cities such as:
+
+- Bengaluru.
+- Chennai.
+- Hyderabad.
+- Mumbai.
+- Pune.
+- Delhi NCR.
+- Kolkata.
+- Ahmedabad.
+- Coimbatore.
+- Other cities available in the selected dataset.
+
+Do not assume every city is represented.
+
+Dataset selection requirements:
+
+1. Identify the source and dataset name.
+2. Record its original download/source URL.
+3. Review its licence and usage permissions.
+4. Inspect columns and data types.
+5. Identify the target price column.
+6. Check duplicates.
+7. Check missing values.
+8. Check inconsistent currency and area units.
+9. Detect unusual outliers.
+10. Record preprocessing decisions.
+
+Create a dataset documentation file.
+
+Suggested canonical columns:
+
+- city
+- locality
+- property_type
+- area_sqft
+- bedrooms
+- bathrooms
+- balconies
+- age_years
+- furnishing_status
+- parking
+- price_inr
+
+Important:
+
+The selected dataset may have different column names.
+
+Create a flexible column mapping and preprocessing pipeline. Never assume that every optional feature exists.
+
+If no legitimate dataset can be downloaded, create a small synthetic demonstration dataset, clearly label it SYNTHETIC and do not claim that it represents actual Indian property market transactions.
+
+Never mix synthetic and real data without clearly identifying the source of every record.
+
+---
+
+# PHASE 6 — MACHINE LEARNING IMPLEMENTATION
+
+Use Multiple Linear Regression as the main model.
+
+## Step 1: Data preprocessing
+
+- Load dataset using Pandas.
+- Inspect shape and columns.
+- Handle missing numerical values.
+- Handle missing categorical values.
+- Remove duplicate records where appropriate.
+- Validate price and area units.
+- Detect unreasonable values.
+- Encode categorical features.
+- Scale numerical features only where appropriate.
+- Document all preprocessing operations.
+
+## Step 2: Feature selection
+
+Use available relevant features.
+
+Example:
+
+X = [
+    area_sqft,
+    bedrooms,
+    bathrooms,
+    city,
+    locality,
+    property_type,
+    age_years
+]
+
+Target:
+
+y = price_inr
+
+Do not use an input column that directly reveals the target or creates target leakage.
+
+Use ColumnTransformer and Pipeline for preprocessing and modelling.
+
+Use OneHotEncoder for categorical features and suitable numerical imputers.
+
+## Step 3: Split dataset
+
+- 80% training data.
+- 20% testing data.
+- random_state = 42.
+
+If possible, also perform cross-validation.
+
+Keep test data completely separate from training and model selection.
+
+## Step 4: Train Linear Regression
+
+Use:
+
+from sklearn.linear_model import LinearRegression
+
+Train using a Scikit-learn Pipeline.
+
+Save the trained pipeline using Joblib.
+
+## Step 5: Model evaluation
+
+Calculate:
+
+1. MAE.
+2. MSE.
+3. RMSE.
+4. R² score.
+5. Cross-validation results.
+
+Display the real calculated values.
+
+Never hardcode accuracy or performance values.
+
+If the model performs poorly, investigate data quality, feature selection, outliers and model assumptions rather than changing the displayed metrics.
+
+## Step 6: Explainability
+
+Display:
+
+- Intercept.
+- Feature coefficients.
+- Direction of feature relationships.
+- Actual versus predicted values.
+- Residual analysis.
+
+Explain that coefficients describe the model's learned relationships and do not necessarily establish causal effects.
+
+## Step 7: Optional model comparison
+
+For academic evaluation, compare the primary model with:
+
+- Decision Tree Regressor.
+- Random Forest Regressor.
+- Ridge Regression.
+
+Linear Regression must remain the principal model and the default deployed prediction algorithm.
+
+Do not choose a different model silently.
+
+---
+
+# PHASE 7 — BACKEND API
+
+Create the following FastAPI endpoints.
+
+Health:
+
+GET /api/health
+
+Authentication:
+
+POST /api/auth/register
+POST /api/auth/login
+GET /api/auth/me
+
+Prediction:
+
+POST /api/predict
+GET /api/predictions
+GET /api/predictions/{id}
+DELETE /api/predictions/{id}
+
+Comparison:
+
+POST /api/compare
+
+Dataset:
+
+GET /api/dataset
+GET /api/dataset/summary
+POST /api/dataset/upload
+
+Machine learning:
+
+GET /api/model/info
+GET /api/model/metrics
+GET /api/model/history
+POST /api/model/train
+
+Analytics:
+
+GET /api/analytics/overview
+GET /api/analytics/cities
+GET /api/analytics/price-distribution
+
+Reports:
+
+GET /api/reports/prediction/{id}
+
+Admin:
+
+GET /api/admin/users
+GET /api/admin/overview
+
+Use:
+
+- Pydantic request validation.
+- Appropriate HTTP status codes.
+- Secure authentication.
+- Role-based authorization.
+- CORS restricted to configured frontend origins.
+- Centralized exception handling.
+- Structured logging.
+- API documentation through Swagger UI.
+
+Never expose server secrets or unrestricted admin operations.
+
+---
+
+# PHASE 8 — DATABASE DESIGN
+
+Use PostgreSQL.
+
+Create these tables:
+
+1. users
+2. user_profiles
+3. predictions
+4. datasets
+5. model_versions
+6. model_metrics
+7. training_jobs
+8. audit_logs
+
+Requirements:
+
+- Proper primary keys.
+- Foreign keys.
+- Timestamps.
+- Database migrations.
+- Appropriate indexes.
+- Data validation.
+- User-specific prediction access.
+
+Use Alembic for migrations.
+
+Do not store passwords in plain text.
+
+Do not store large dataset contents directly in ordinary prediction records.
+
+---
+
+# PHASE 9 — PROJECT STRUCTURE
+
+Create a clean monorepo:
+
+propintel-ai/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── contexts/
+│   │   ├── types/
+│   │   └── utils/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── ml/
+│   │   ├── database/
+│   │   └── main.py
+│   ├── tests/
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── README.md
+│
+├── ml/
+│   ├── train.py
+│   ├── evaluate.py
+│   └── notebooks/
+│
+├── models/
+├── docs/
+├── screenshots/
+├── .gitignore
+├── README.md
+├── LICENSE
+└── docker-compose.yml
+
+Organize the application logically and avoid unnecessary duplicated files.
+
+---
+
+# PHASE 10 — TESTING
+
+Implement automated tests.
+
+Backend:
+- Authentication tests.
+- Prediction tests.
+- Input validation tests.
+- Dataset upload tests.
+- Model loading tests.
+- Admin authorization tests.
+- Database tests.
+
+Frontend:
+- Component tests.
+- Form validation tests.
+- API integration tests.
+- Authentication flow tests.
+- Responsive layout checks.
+
+End-to-end:
+- Register user.
+- Log in.
+- Enter property details.
+- Generate prediction.
+- View result.
+- Save history.
+- Download PDF report.
+- Verify admin permissions.
+
+Test with realistic inputs and error cases.
+
+Do not claim that a feature works until it has been tested.
+
+---
+
+# PHASE 11 — GITHUB REPOSITORY
+
+Repository name:
+
+propintel-ai-india-real-estate-prediction
+
+Prepare:
+
+- Complete source code.
+- Professional README.
+- Project description.
+- Screenshots.
+- Dataset attribution.
+- ML algorithm explanation.
+- Installation instructions.
+- Local development instructions.
+- API documentation.
+- Environment variable example.
+- Deployment guide.
+- Licence information.
+
+Create a .gitignore covering:
+
+- .env files.
+- Python virtual environments.
+- Node modules.
+- Cache files.
+- Temporary files.
+- Private credentials.
+- Large untracked datasets.
+
+Never commit passwords, database URLs, JWT secrets or API keys.
+
+Initialize Git and prepare a meaningful commit history.
+
+If authenticated GitHub access is available, help create the repository and push the project after confirmation. Otherwise provide the exact Git commands.
+
+---
+
+# PHASE 12 — LIVE DEPLOYMENT
+
+Prepare the application for deployment.
+
+Frontend:
+- Deploy on Vercel.
+- Configure API base URL.
+- Configure production environment variables.
+- Configure SPA routing.
+
+Backend:
+- Deploy on Render.
+- Configure Python runtime.
+- Configure start command.
+- Configure database connection.
+- Configure CORS.
+- Add health checks.
+
+Database:
+- Configure Supabase or Neon PostgreSQL.
+- Apply database migrations.
+- Create secure credentials.
+- Never expose credentials to the frontend.
+
+Ensure the trained model and required preprocessing pipeline are available to the backend after deployment.
+
+Document any storage limitations and avoid depending on temporary filesystem storage for persistent user data.
+
+Prepare deployment documentation and verify the deployed application.
+
+Do not invent deployment URLs or claim that deployment succeeded without verification.
+
+---
+
+# PHASE 13 — DOCUMENTATION
+
+Create these academic documents in the docs folder:
+
+1. Project abstract.
+2. Problem statement.
+3. Existing system.
+4. Proposed system.
+5. Literature survey.
+6. Software and hardware requirements.
+7. System architecture.
+8. UML diagrams.
+9. Use-case diagram.
+10. Activity diagram.
+11. Sequence diagram.
+12. Database ER diagram.
+13. Data preprocessing methodology.
+14. Linear Regression mathematical explanation.
+15. Model evaluation and results.
+16. Testing documentation.
+17. Conclusion.
+18. Future enhancements.
+19. References.
+
+All experimental results must come from the actual trained model and dataset.
+
+---
+
+# PHASE 14 — FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- The frontend runs.
+- The backend runs.
+- PostgreSQL connects.
+- Authentication works.
+- The dataset is documented.
+- Linear Regression is trained successfully.
+- Model predictions work.
+- Model evaluation is calculated from test data.
+- Dashboard displays actual information.
+- Dataset explorer works.
+- Prediction history works.
+- PDF report generation works.
+- Admin authorization works.
+- Automated tests pass.
+- GitHub repository is prepared.
+- Deployment instructions are complete.
+- Public deployment is verified when credentials and access are available.
+
+Do not use fake data to simulate successful API responses.
+
+If a required external service or credential is unavailable, implement the code, document the missing configuration and explain the exact setup needed.
+
+---
+
+# FINAL INSTRUCTION
+
+Work in phases, but continue until the application is implemented.
+
+Start by:
+
+1. Inspecting the current workspace.
+2. Creating the monorepo.
+3. Identifying and documenting the Indian real estate dataset.
+4. Building the ML preprocessing and training pipeline.
+5. Implementing the FastAPI backend.
+6. Implementing the React frontend.
+7. Connecting PostgreSQL.
+8. Testing the complete application.
+9. Preparing GitHub.
+10. Preparing production deployment.
+
+Do not stop after generating screenshots or a frontend prototype.
+
+The final deliverable must be a real, working, full-stack machine learning application suitable for a B.Tech final-year project demonstration.
