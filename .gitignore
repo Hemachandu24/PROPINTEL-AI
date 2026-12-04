@@ -1,0 +1,60 @@
+# ----------------------------
+# PROPINTEL AI - .gitignore
+# ----------------------------
+
+# Environment / secrets  (NEVER commit these)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Trained model binaries (regenerate with `python ml/train.py`)
+# Keep the JSON metadata, ignore the large binary artifacts.
+models/*.joblib
+models/*.pkl
+
+# Datasets (large, regenerate with the documented script)
+data/raw/*.csv
+data/processed/*.csv
+data/uploads/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & temp
+*.log
+logs/
+tmp/
+temp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

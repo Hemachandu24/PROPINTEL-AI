@@ -1,0 +1,50 @@
+# PROPINTEL AI - local full-stack orchestration.
+#
+# Provides a real PostgreSQL instance so the exact production database engine
+# can be used locally. The application also runs on SQLite without Docker by
+# simply leaving DATABASE_URL unset.
+#
+#   docker compose up -d db      # start PostgreSQL only
+#   docker compose up --build    # backend + database
+#
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: propintel-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: propintel
+      POSTGRES_PASSWORD: propintel
+      POSTGRES_DB: propintel
+    ports:
+      - "5432:5432"
+    volumes:
+      - propintel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U propintel -d propintel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: propintel-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://propintel:propintel@db:5432/propintel
+      JWT_SECRET_KEY: change-me-in-production
+      CORS_ORIGINS: http://localhost:5173
+      ENVIRONMENT: development
+    ports:
+      - "8000:8000"
+    volumes:
+      # Trained model artifacts must be available inside the container.
+      - ./models:/app/models
+
+volumes:
+  propintel_pgdata:
