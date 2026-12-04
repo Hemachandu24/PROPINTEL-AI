@@ -31,9 +31,12 @@ frontend/dist/
 frontend/.vite/
 *.tsbuildinfo
 
-# Trained model binaries (regenerate with `python ml/train.py`)
-# Keep the JSON metadata, ignore the large binary artifacts.
-models/*.joblib
+# Trained model artifacts
+# The fitted scikit-learn pipelines are committed: they are tiny (~6 KB each)
+# and committing them lets a fresh clone serve predictions with no training
+# step, which matters on hosts with an ephemeral filesystem. They remain fully
+# reproducible with `python ml/train.py` (seed 42).
+# Ignore only stray pickle dumps, which are never the deployed artifact.
 models/*.pkl
 
 # Datasets (large, regenerate with the documented script)
