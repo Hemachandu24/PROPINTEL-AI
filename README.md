@@ -261,6 +261,7 @@ The full academic documentation set lives in [`docs/`](docs/):
 | 17 | [User Interface](docs/17-user-interface.md) |
 | 18 | [Future Enhancements](docs/18-future-enhancements.md) |
 | 19 | [References](docs/19-references.md) |
+| 20 | [Code Walkthrough](docs/20-code-walkthrough.md) |
 | — | [Deployment Guide](docs/deployment.md) |
 
 ## Deployment
