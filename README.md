@@ -91,6 +91,17 @@ request sequence and deployment topology.
 Prerequisites: **Python 3.11+** (verified on 3.14) and **Node.js 18+**
 (verified on 24).
 
+### Windows: one double-click (no terminal needed)
+
+Double-click **`start.bat`** in the project root. On first run it creates the
+Python environment, installs the packages and starts both servers; after that
+it just starts and opens <http://localhost:5173>. Close the two
+`PROPINTEL AI` console windows to stop it.
+
+Admin login: `admin@propintel.ai` / `Admin@12345`.
+
+**Or start the two servers manually:**
+
 ### 1. Backend
 
 ```bash
